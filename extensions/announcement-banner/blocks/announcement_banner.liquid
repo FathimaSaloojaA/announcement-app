@@ -1,0 +1,109 @@
+{% if shop.metafields.my_app.announcement.value != blank or shop.metafields.my_app.announcement != blank %}
+  {% assign announcement_text = shop.metafields.my_app.announcement.value | default: shop.metafields.my_app.announcement %}
+  <div class="shopify-announcement-banner-wrapper" id="shopify-announcement-banner">
+    <div class="shopify-announcement-banner-content">
+      <span class="shopify-announcement-banner-text">{{ announcement_text }}</span>
+      <button class="shopify-announcement-banner-close" onclick="document.getElementById('shopify-announcement-banner').style.display='none'">&times;</button>
+    </div>
+  </div>
+
+  <style>
+    #shopify-announcement-banner {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      z-index: 2147483647;
+      background: {{ block.settings.bg_color | default: 'linear-gradient(135deg, #667eea 0%, #764ba2 100%)' }};
+      color: {{ block.settings.text_color | default: '#ffffff' }};
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      animation: shopifySlideDown 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+      padding: 14px 24px;
+      box-sizing: border-box;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+    .shopify-announcement-banner-content {
+      max-width: 1200px;
+      width: 100%;
+      margin: 0 auto;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      position: relative;
+      text-align: center;
+    }
+    .shopify-announcement-banner-text {
+      font-size: 14px;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+      padding-right: 32px;
+      line-height: 1.4;
+      text-shadow: 0 1px 2px rgba(0,0,0,0.1);
+    }
+    .shopify-announcement-banner-close {
+      position: absolute;
+      right: 0;
+      background: none;
+      border: none;
+      color: {{ block.settings.text_color | default: '#ffffff' }};
+      font-size: 22px;
+      cursor: pointer;
+      opacity: 0.85;
+      transition: all 0.2s ease;
+      line-height: 1;
+      padding: 4px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .shopify-announcement-banner-close:hover {
+      opacity: 1;
+      transform: scale(1.15);
+    }
+    @keyframes shopifySlideDown {
+      from {
+        transform: translateY(-100%);
+      }
+      to {
+        transform: translateY(0);
+      }
+    }
+    /* Ensure page content is pushed down so the floating top banner does not cover it */
+    html {
+      margin-top: 48px !important;
+    }
+    @media (max-width: 767px) {
+      .shopify-announcement-banner-text {
+        font-size: 13px;
+        padding-right: 24px;
+      }
+      html {
+        margin-top: 60px !important;
+      }
+    }
+  </style>
+{% endif %}
+
+{% schema %}
+{
+  "name": "Announcement Banner",
+  "target": "body",
+  "settings": [
+    {
+      "type": "color",
+      "id": "bg_color",
+      "label": "Background Color",
+      "default": "#667eea"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Text Color",
+      "default": "#ffffff"
+    }
+  ]
+}
+{% endschema %}
